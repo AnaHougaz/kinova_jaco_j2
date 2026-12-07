@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# ROS / Catkin
+build/
+devel/
+install/
+logs/
+.catkin_workspace
+*.bag
+*.bag.active
+
+# Gazebo / RViz
+.gazebo/
+*.log
+
+# Dados temporários de calibração / experimentos locais
+*.tmp
+*~
+.DS_Store
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo

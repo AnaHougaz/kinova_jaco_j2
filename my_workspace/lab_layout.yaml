@@ -1,0 +1,62 @@
+# Única fonte de verdade para a cena do laboratório (Gazebo + MoveIt planning scene).
+# Todas as posições estão no frame de referência abaixo (centro geométrico de cada caixa).
+# Substitua os valores marcados com `# PROVISÓRIO` após executar `docs/roteiro-medicao-lab.md`.
+
+frame_referencia: world
+margem_seguranca_planning_scene: 0.0  # Em metros; 0.0 mantém dimensões idênticas ao .world
+
+robo:
+  grupo_planejamento: arm
+  end_effector: j2n6s300_end_effector
+  frame_base: j2n6s300_link_base
+  pose_home_juntas: [3.14, 2.9, 1.3, -2.07, 1.4, 0.0]
+  velocidade_max: 0.1
+  aceleracao_max: 0.1
+  tempo_planejamento_s: 5.0
+
+obstaculos:
+  - id: mesa_robo
+    tipo: box
+    medicao: TODO_MEDIR
+    # Tampo da bancada logo abaixo da base do robô (topo em z = 0.0)
+    posicao: [0.20, 0.00, -0.025]      # PROVISÓRIO [x, y, z] em metros
+    orientacao_rpy: [0.0, 0.0, 0.0]    # PROVISÓRIO [roll, pitch, yaw] em rad
+    dimensoes: [1.20, 1.40, 0.05]      # PROVISÓRIO [dx, dy, dz] em metros
+    cor_rgba: [0.65, 0.55, 0.45, 1.0]
+
+  - id: parede
+    tipo: box
+    medicao: TODO_MEDIR
+    # Parede atrás da bancada do robô
+    posicao: [-0.45, 0.00, 0.75]       # PROVISÓRIO
+    orientacao_rpy: [0.0, 0.0, 0.0]    # PROVISÓRIO
+    dimensoes: [0.10, 2.00, 1.50]      # PROVISÓRIO
+    cor_rgba: [0.85, 0.85, 0.85, 1.0]
+
+  - id: impressora_3d
+    tipo: box
+    medicao: TODO_MEDIR
+    # Impressora 3D posicionada na lateral esquerda (+Y) da bancada
+    posicao: [0.28, 0.26, 0.20]        # PROVISÓRIO
+    orientacao_rpy: [0.0, 0.0, 0.0]    # PROVISÓRIO
+    dimensoes: [0.24, 0.22, 0.40]      # PROVISÓRIO
+    cor_rgba: [0.20, 0.25, 0.35, 1.0]
+
+  - id: computador
+    tipo: box
+    medicao: TODO_MEDIR
+    # Gabinete/monitor na lateral direita (-Y) da bancada
+    posicao: [-0.10, -0.48, 0.22]      # PROVISÓRIO
+    orientacao_rpy: [0.0, 0.0, 0.0]    # PROVISÓRIO
+    dimensoes: [0.40, 0.25, 0.44]      # PROVISÓRIO
+    cor_rgba: [0.15, 0.15, 0.15, 1.0]
+
+teste_movimento:
+  # Poses em espaço de juntas ou cartesianas separadas pelo obstáculo `impressora_3d`
+  pose_origem:
+    posicao: [0.35, -0.10, 0.25]       # PROVISÓRIO
+    orientacao_xyzw: [0.7071, 0.0, 0.7071, 0.0]
+  pose_destino:
+    posicao: [0.10, 0.48, 0.25]        # PROVISÓRIO
+    orientacao_xyzw: [0.7071, 0.0, 0.7071, 0.0]
+  tolerancia_diferenca_trajetoria_rad: 0.05
